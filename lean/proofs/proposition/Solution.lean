@@ -1,90 +1,98 @@
-import Target
-import FastCount
-import AnimalCount0Level0
-import AnimalCount1Level0
-import AnimalCount2Level0
-import AnimalCount3Level0
-import AnimalCount4Level0
-import AnimalCount5Level0
-import AnimalCount6Level0
-import AnimalCount7Level0
-import AnimalCount8Level0
-import AnimalCount9Level0
-import AnimalCount10Level0
-import AnimalCount11Level0
-import AnimalCount12Level0
-import AnimalCount13Level0
-import AnimalCount14Level0
-import AnimalCount15Level0
+import StripExactSeries
+import CompactArithmetic
 
-open HalfPlaneLayers
+namespace CountTable
 
-private theorem fourCountAt0 : fourCount leftHalf 0 = 1 := by
-  have count := countTable0_0_valid 1 1 1 (by decide +kernel)
-  exact (fastCount_eq 0).symm.trans count
+open PowerSeries Finset
 
-private theorem fourCountAt1 : fourCount leftHalf 1 = 2 := by
-  have count := countTable1_0_valid 1 2 2 (by decide +kernel)
-  exact (fastCount_eq 1).symm.trans count
+theorem coeff_mul_congr_below {a a' b b' : Series} (n : ℕ)
+    (left : ∀ j ≤ n, coeff j a = coeff j a')
+    (right : ∀ j ≤ n, coeff j b = coeff j b') :
+    coeff n (a*b) = coeff n (a'*b') := by
+  rw [coeff_mul_range, coeff_mul_range]
+  apply sum_congr rfl
+  intro j hj
+  have h := mem_range.mp hj
+  rw [left j (by omega), right (n-j) (by omega)]
 
-private theorem fourCountAt2 : fourCount leftHalf 2 = 8 := by
-  have count := countTable2_0_valid 1 3 8 (by decide +kernel)
-  exact (fastCount_eq 2).symm.trans count
+theorem coeff_pow_congr_below {a b : Series} {n : ℕ}
+    (h : ∀ j ≤ n, coeff j a = coeff j b) (d : ℕ) :
+    ∀ j ≤ n, coeff j (a^d) = coeff j (b^d) := by
+  induction d with
+  | zero => simp
+  | succ d ih =>
+    intro j hj
+    rw [pow_succ, pow_succ]
+    exact coeff_mul_congr_below j (fun i hi => ih i (hi.trans hj))
+      (fun i hi => h i (hi.trans hj))
 
-private theorem fourCountAt3 : fourCount leftHalf 3 = 35 := by
-  have count := countTable3_0_valid 1 4 35 (by decide +kernel)
-  exact (fastCount_eq 3).symm.trans count
+theorem update_coeff_congr {a b : Series} (n : ℕ)
+    (h : ∀ j < n, coeff j a = coeff j b) :
+    coeff n (update a) = coeff n (update b) := by
+  unfold update
+  rw [show X * (2*a) = X^1 * (2*a) by rw [pow_one],
+    show X * (2*b) = X^1 * (2*b) by rw [pow_one]]
+  simp only [map_add, coeff_X_pow_mul']
+  have scale (c : ℤ) (v : Series) (d : ℕ) : coeff d (C c * v) = c * coeff d v :=
+    coeff_C_mul d v c
+  rw [show (2:Series) = C 2 by norm_num, show (4:Series) = C 4 by norm_num,
+    show (3:Series) = C 3 by norm_num]
+  simp only [scale]
+  have below (s d : ℕ) (pos : 0 < s) (within : s ≤ n) :
+      coeff (n-s) (a^d) = coeff (n-s) (b^d) :=
+    coeff_pow_congr_below (fun i hi => h i (by omega)) d _ le_rfl
+  have first : (if 1 ≤ n then 2*coeff (n-1) a else 0) =
+      if 1 ≤ n then 2*coeff (n-1) b else 0 := by
+    split
+    next hn => rw [h (n-1) (by omega)]
+    next => rfl
+  have second : (if 2 ≤ n then 4*coeff (n-2) (a^2) else 0) =
+      if 2 ≤ n then 4*coeff (n-2) (b^2) else 0 := by
+    split
+    next hn => rw [below 2 2 (by omega) hn]
+    next => rfl
+  have third : (if 3 ≤ n then 3*coeff (n-3) (a^3) else 0) =
+      if 3 ≤ n then 3*coeff (n-3) (b^3) else 0 := by
+    split
+    next hn => rw [below 3 3 (by omega) hn]
+    next => rfl
+  have fourth : (if 4 ≤ n then coeff (n-4) (a^4) else 0) =
+      if 4 ≤ n then coeff (n-4) (b^4) else 0 := by
+    split
+    next hn => exact below 4 4 (by omega) hn
+    next => rfl
+  rw [first, second, third, fourth]
 
-private theorem fourCountAt4 : fourCount leftHalf 4 = 169 := by
-  have count := countTable4_0_valid 1 5 169 (by decide +kernel)
-  exact (fastCount_eq 4).symm.trans count
+theorem fourSeries_fixed : fourSeries = update fourSeries := by
+  have h := (HalfPlaneSeries.equations_equivalent fourSeries).mpr HalfPlaneStrip.full_P_quintic
+  calc
+    fourSeries = _ := h
+    _ = update fourSeries := by unfold update; ring
 
-private theorem fourCountAt5 : fourCount leftHalf 5 = 862 := by
-  have count := countTable5_0_valid 1 6 862 (by decide +kernel)
-  exact (fastCount_eq 5).symm.trans count
+theorem first_counts (n : ℕ) (hn : n < 16) :
+    fourCount leftHalf n = entries[n]?.getD 0 := by
+  have same : ∀ j < 16, coeff j fourSeries = coeff j candidateSeries := by
+    intro j
+    induction j using Nat.strong_induction_on with
+    | h j ih =>
+      intro hj
+      calc
+        coeff j fourSeries = coeff j (update fourSeries) := congrArg (coeff j) fourSeries_fixed
+        _ = coeff j (update candidateSeries) :=
+          update_coeff_congr j (fun i hi => ih i hi (hi.trans hj))
+        _ = coeff j candidateSeries := (candidate_correct j hj).symm
+  have e := same n hn
+  rw [fourSeries, candidateSeries, coeff_mk, coeff_mk, candidate] at e
+  exact Int.ofNat.inj e
 
-private theorem fourCountAt6 : fourCount leftHalf 6 = 4575 := by
-  have count := countTable6_0_valid 1 7 4575 (by decide +kernel)
-  exact (fastCount_eq 6).symm.trans count
-
-private theorem fourCountAt7 : fourCount leftHalf 7 = 24999 := by
-  have count := countTable7_0_valid 1 8 24999 (by decide +kernel)
-  exact (fastCount_eq 7).symm.trans count
-
-private theorem fourCountAt8 : fourCount leftHalf 8 = 139700 := by
-  have count := countTable8_0_valid 1 9 139700 (by decide +kernel)
-  exact (fastCount_eq 8).symm.trans count
-
-private theorem fourCountAt9 : fourCount leftHalf 9 = 794684 := by
-  have count := countTable9_0_valid 1 10 794684 (by decide +kernel)
-  exact (fastCount_eq 9).symm.trans count
-
-private theorem fourCountAt10 : fourCount leftHalf 10 = 4586377 := by
-  have count := countTable10_0_valid 1 11 4586377 (by decide +kernel)
-  exact (fastCount_eq 10).symm.trans count
-
-private theorem fourCountAt11 : fourCount leftHalf 11 = 26788423 := by
-  have count := countTable11_0_valid 1 12 26788423 (by decide +kernel)
-  exact (fastCount_eq 11).symm.trans count
-
-private theorem fourCountAt12 : fourCount leftHalf 12 = 158054285 := by
-  have count := countTable12_0_valid 1 13 158054285 (by decide +kernel)
-  exact (fastCount_eq 12).symm.trans count
-
-private theorem fourCountAt13 : fourCount leftHalf 13 = 940603900 := by
-  have count := countTable13_0_valid 1 14 940603900 (by decide +kernel)
-  exact (fastCount_eq 13).symm.trans count
-
-private theorem fourCountAt14 : fourCount leftHalf 14 = 5639481930 := by
-  have count := countTable14_0_valid 1 15 5639481930 (by decide +kernel)
-  exact (fastCount_eq 14).symm.trans count
-
-private theorem fourCountAt15 : fourCount leftHalf 15 = 34032324940 := by
-  have count := countTable15_0_valid 1 16 34032324940 (by decide +kernel)
-  exact (fastCount_eq 15).symm.trans count
+end CountTable
 
 theorem wishpool_solution : wishpool_target_prop := by
-  unfold wishpool_target_prop
-  have indices : List.range 16 = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] := by decide +kernel
-  rw [indices]
-  simp only [List.map_cons, List.map_nil, fourCountAt0, fourCountAt1, fourCountAt2, fourCountAt3, fourCountAt4, fourCountAt5, fourCountAt6, fourCountAt7, fourCountAt8, fourCountAt9, fourCountAt10, fourCountAt11, fourCountAt12, fourCountAt13, fourCountAt14, fourCountAt15]
+  change (List.range 16).map (fourCount leftHalf) = CountTable.entries
+  apply List.ext_getElem
+  · decide
+  · intro n left right
+    have hn : n < 16 := by simpa using left
+    simp only [List.getElem_map, List.getElem_range]
+    rw [CountTable.first_counts n hn, List.getElem?_eq_getElem right]
+    rfl
