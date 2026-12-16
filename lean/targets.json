@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-041102-66EB-InitialCountsOfDirectedAnimalsInAHalfPlane",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "5aa2eb78e876050fa13246adf8bb5adf1b1c880194c5e7538a3e00b7b1a39920",
+      "source": {
+        "revision": "1bec84bc86af94889e8e72021fbde4efe57f074f",
+        "path": "README.md",
+        "sha256": "87713cc61de829829d70243d41c4f92cfb04b81f3db8aa4a8880e15170cf35eb",
+        "authors": [
+          "Alain Denise",
+          "Jeff Sponaugle"
+        ],
+        "locator": "Initial counts, lines 2 and 3",
+        "prior_credit": "Alain Denise, OEIS A011791, revision twenty. Jeff Sponaugle clarified the model and extended the count in December 2026."
+      },
+      "reading": {
+        "en": {
+          "statement": "In order from $n=0$ through $n=15$, the values of $a(n)$ are 1, 2, 8, 35, 169, 862, 4575, 24999, 139700, 794684, 4586377, 26788423, 158054285, 940603900, 5639481930, 34032324940.",
+          "title": "Initial counts of directed animals in a half plane",
+          "value": "A finite enumeration can verify the full published table without assuming the conjecture."
+        },
+        "zh": {
+          "statement": "按 $n=0$ 到 $n=15$ 的顺序，$a(n)$ 依次为 1，2，8，35，169，862，4575，24999，139700，794684，4586377，26788423，158054285，940603900，5639481930，34032324940。",
+          "title": "半平面有向格点动物的初始计数",
+          "value": "有限枚举可以独立核验完整数表，无需假设猜想成立。"
+        }
+      }
+    }
+  }
 }
