@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "5aa2eb78e876050fa13246adf8bb5adf1b1c880194c5e7538a3e00b7b1a39920",
-      "source": {
-        "revision": "1bec84bc86af94889e8e72021fbde4efe57f074f",
-        "path": "README.md",
-        "sha256": "87713cc61de829829d70243d41c4f92cfb04b81f3db8aa4a8880e15170cf35eb",
-        "authors": [
-          "Alain Denise",
-          "Jeff Sponaugle"
-        ],
-        "locator": "Initial counts, lines 2 and 3",
-        "prior_credit": "Alain Denise, OEIS A011791, revision twenty. Jeff Sponaugle clarified the model and extended the count in December 2026."
-      },
       "reading": {
         "en": {
           "statement": "In order from $n=0$ through $n=15$, the values of $a(n)$ are 1, 2, 8, 35, 169, 862, 4575, 24999, 139700, 794684, 4586377, 26788423, 158054285, 940603900, 5639481930, 34032324940.",
@@ -36,7 +23,44 @@
           "title": "半平面有向格点动物的初始计数",
           "value": "有限枚举可以独立核验完整数表，无需假设猜想成立。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The origin contributes one set at size one. The last value counts sets of sixteen sites.",
+        "correspondence": {
+          "conclusion": "In order from $n=0$ through $n=15$, the values of $a(n)$ are 1, 2, 8, 35, 169, 862, 4575, 24999, 139700, 794684, 4586377, 26788423, 158054285, 940603900, 5639481930, 34032324940.",
+          "correspondence": "Mapping the counting function over the first sixteen natural numbers lists precisely the published sizes from one through sixteen. Both lines of terms are included.",
+          "definitions": "At positive height each site needs one predecessor inside the set. Height decreases strictly on tracing a path back, so the root is reached. Conversely the last edge gives such a predecessor. A path to height j visits j plus one distinct sites. Thus j is at most n and the horizontal coordinate is between zero and three times n. The finite rectangle loses no sets and each subset occurs once.",
+          "hypotheses": "A directed animal is a finite set containing $(0,0)$. Every site has a path from the origin within the set using steps $(k,1)$ with $k\\in\\{0,1,2,3\\}$. For $n\\ge0$, let $a(n)$ count such sets of size $n+1$ with $2i\\le3j$ at every site $(i,j)$.",
+          "reviewer": "site-review-yKT6Uq96dr4EK4yveMHgBVQWI1_u7pXDFCnzaTZNIRc",
+          "scope": "Initial counts, lines 2 and 3",
+          "source_statement": "In order from $n=0$ through $n=15$, the values of $a(n)$ are 1, 2, 8, 35, 169, 862, 4575, 24999, 139700, 794684, 4586377, 26788423, 158054285, 940603900, 5639481930, 34032324940."
+        },
+        "dependencies": "Finite products, powersets, filtering and cardinality. Lists of natural counts in index order.",
+        "domains": "Finite sets of pairs of natural numbers rooted at the origin. Heights increase by one. The index ranges from zero to fifteen inclusive.",
+        "evidence": {
+          "audit_sha256": "74213c9676bcdee662eb22d5f9dcf15e38e94bc2b58eaae2f562c943351ffe40",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cedc5f5f2168a4b93461be9c951fd418097316110cd20cafaa85647865a230c5"
+        },
+        "nonvacuity": "The origin alone qualifies at index zero. At index one the first horizontal displacement can be zero or one on the left.",
+        "preparer": "site-publication-1bec84bc86af94889e8e72021fbde4efe57f074f",
+        "reviewer": "site-review-yKT6Uq96dr4EK4yveMHgBVQWI1_u7pXDFCnzaTZNIRc",
+        "source_sha256": "87713cc61de829829d70243d41c4f92cfb04b81f3db8aa4a8880e15170cf35eb",
+        "target_digest": "5aa2eb78e876050fa13246adf8bb5adf1b1c880194c5e7538a3e00b7b1a39920"
+      },
+      "source": {
+        "authors": [
+          "Alain Denise",
+          "Jeff Sponaugle"
+        ],
+        "locator": "Initial counts, lines 2 and 3",
+        "path": "README.md",
+        "prior_credit": "Alain Denise, OEIS A011791, revision twenty. Jeff Sponaugle clarified the model and extended the count in December 2026.",
+        "revision": "1bec84bc86af94889e8e72021fbde4efe57f074f",
+        "sha256": "87713cc61de829829d70243d41c4f92cfb04b81f3db8aa4a8880e15170cf35eb"
+      },
+      "state": "ready",
+      "target_digest": "5aa2eb78e876050fa13246adf8bb5adf1b1c880194c5e7538a3e00b7b1a39920"
     }
   }
 }
