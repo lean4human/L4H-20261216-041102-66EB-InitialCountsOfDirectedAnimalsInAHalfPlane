@@ -1,0 +1,82 @@
+{
+  "clauses": [
+    {
+      "excerpt": "1,2,8,35,169,862,4575,24999,139700,794684,4586377,26788423,158054285,",
+      "id": "initial-terms",
+      "lean_fragment": "[1, 2, 8, 35, 169, 862, 4575, 24999, 139700, 794684, 4586377, 26788423, 158054285,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "940603900,5639481930,34032324940",
+      "id": "extension",
+      "lean_fragment": "940603900, 5639481930, 34032324940",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-1bec84bc86af94889e8e72021fbde4efe57f074f",
+  "reading": {
+    "en": {
+      "contribution": "A finite enumeration can verify the full published table without assuming the conjecture.",
+      "credit": "Alain Denise, OEIS A011791, revision twenty. Jeff Sponaugle clarified the model and extended the count in December 2026.",
+      "motivation": "The original list lacked an explicit lattice. Its initial counts test the clarified step set and boundary.",
+      "statement": "In order from $n=0$ through $n=15$, the values of $a(n)$ are 1, 2, 8, 35, 169, 862, 4575, 24999, 139700, 794684, 4586377, 26788423, 158054285, 940603900, 5639481930, 34032324940.",
+      "title": "Initial counts of directed animals in a half plane"
+    },
+    "zh": {
+      "contribution": "有限枚举可以独立核验完整数表，无需假设猜想成立。",
+      "credit": "整数数列在线百科全书 A011791 第二十版，作者为 Alain Denise。Jeff Sponaugle 于二〇二六年十二月明确了格点模型并增补了计数。",
+      "motivation": "原数表没有指明格点模型。初始计数可以检验修订后的步长与边界约定。",
+      "statement": "按 $n=0$ 到 $n=15$ 的顺序，$a(n)$ 依次为 1，2，8，35，169，862，4575，24999，139700，794684，4586377，26788423，158054285，940603900，5639481930，34032324940。",
+      "title": "半平面有向格点动物的初始计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-041102-66EB-InitialCountsOfDirectedAnimalsInAHalfPlane",
+  "review_scope": {
+    "boundary_cases": "The origin contributes one set at size one. The last value counts sets of sixteen sites.",
+    "correspondence": {
+      "conclusion": "In order from $n=0$ through $n=15$, the values of $a(n)$ are 1, 2, 8, 35, 169, 862, 4575, 24999, 139700, 794684, 4586377, 26788423, 158054285, 940603900, 5639481930, 34032324940.",
+      "correspondence": "Mapping the counting function over the first sixteen natural numbers lists precisely the published sizes from one through sixteen. Both lines of terms are included.",
+      "definitions": "At positive height each site needs one predecessor inside the set. Height decreases strictly on tracing a path back, so the root is reached. Conversely the last edge gives such a predecessor. A path to height j visits j plus one distinct sites. Thus j is at most n and the horizontal coordinate is between zero and three times n. The finite rectangle loses no sets and each subset occurs once.",
+      "hypotheses": "A directed animal is a finite set containing $(0,0)$. Every site has a path from the origin within the set using steps $(k,1)$ with $k\\in\\{0,1,2,3\\}$. For $n\\ge0$, let $a(n)$ count such sets of size $n+1$ with $2i\\le3j$ at every site $(i,j)$.",
+      "reviewer": "site-review-yKT6Uq96dr4EK4yveMHgBVQWI1_u7pXDFCnzaTZNIRc",
+      "scope": "Initial counts, lines 2 and 3",
+      "source_statement": "In order from $n=0$ through $n=15$, the values of $a(n)$ are 1, 2, 8, 35, 169, 862, 4575, 24999, 139700, 794684, 4586377, 26788423, 158054285, 940603900, 5639481930, 34032324940."
+    },
+    "dependencies": "Finite products, powersets, filtering and cardinality. Lists of natural counts in index order.",
+    "domains": "Finite sets of pairs of natural numbers rooted at the origin. Heights increase by one. The index ranges from zero to fifteen inclusive.",
+    "nonvacuity": "The origin alone qualifies at index zero. At index one the first horizontal displacement can be zero or one on the left.",
+    "preparer": "site-publication-1bec84bc86af94889e8e72021fbde4efe57f074f",
+    "reviewer": "site-review-yKT6Uq96dr4EK4yveMHgBVQWI1_u7pXDFCnzaTZNIRc",
+    "source_sha256": "87713cc61de829829d70243d41c4f92cfb04b81f3db8aa4a8880e15170cf35eb",
+    "target_digest": "5aa2eb78e876050fa13246adf8bb5adf1b1c880194c5e7538a3e00b7b1a39920"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alain Denise",
+      "Jeff Sponaugle"
+    ],
+    "locator": "Initial counts, lines 2 and 3",
+    "path": "README.md",
+    "prior_credit": "Alain Denise, OEIS A011791, revision twenty. Jeff Sponaugle clarified the model and extended the count in December 2026.",
+    "revision": "1bec84bc86af94889e8e72021fbde4efe57f074f",
+    "sha256": "87713cc61de829829d70243d41c4f92cfb04b81f3db8aa4a8880e15170cf35eb"
+  },
+  "source_digest": "87713cc61de829829d70243d41c4f92cfb04b81f3db8aa4a8880e15170cf35eb",
+  "sources": {
+    "README.md": {
+      "sha256": "87713cc61de829829d70243d41c4f92cfb04b81f3db8aa4a8880e15170cf35eb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef fourAnimal (S : Finset (ℕ × ℕ)) : Prop :=\n  (0, 0) ∈ S ∧ ∀ p ∈ S, p = (0, 0) ∨\n    ∃ q ∈ S, ∃ k : ℕ, k ≤ 3 ∧ p = (q.1 + k, q.2 + 1)\n\ndef leftHalf (p : ℕ × ℕ) : Prop := 2 * p.1 ≤ 3 * p.2\n\nnoncomputable def fourCount (side : (ℕ × ℕ) → Prop) (n : ℕ) : ℕ := by\n  classical\n  exact (((Finset.range (3 * n + 1) ×ˢ Finset.range (n + 1)).powerset).filter\n    (fun S => S.card = n + 1 ∧ fourAnimal S ∧ ∀ p ∈ S, side p)).card\n\ndef wishpool_target_prop : Prop :=\n  (List.range 16).map (fourCount leftHalf) =\n    [1, 2, 8, 35, 169, 862, 4575, 24999, 139700, 794684, 4586377, 26788423, 158054285, 940603900, 5639481930, 34032324940]\n",
+    "state": "preparing",
+    "target_digest": "5aa2eb78e876050fa13246adf8bb5adf1b1c880194c5e7538a3e00b7b1a39920"
+  },
+  "target_id": "proposition"
+}
