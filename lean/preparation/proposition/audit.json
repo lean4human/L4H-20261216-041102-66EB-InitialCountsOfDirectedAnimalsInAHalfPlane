@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index zero the animal consists of the origin. At height one the allowed horizontal positions in the left half plane are zero and one.",
+      "clause": "initial-terms",
+      "conclusion": "The first thirteen listed counts occupy positions zero through twelve in the frozen table.",
+      "definitions": "A finite animal contains the origin and every other site has a predecessor at the preceding height. This gives in-set reachability by induction on height.",
+      "dependencies": "The candidate uses finite sets and natural arithmetic. The series form uses Mathlib’s integral formal power series for coefficient identities.",
+      "hypotheses": "Each upward step permits horizontal increments zero, one, two or three. The counted shapes lie in the specified closed half plane.",
+      "nonvacuity": "The origin and a vertical chain satisfy the predecessor and half-plane rules at every positive animal size.",
+      "quantifiers": "The list identity fixes all sixteen displayed indices. The input n is a natural number and the set size is one greater.",
+      "scope_and_credit": "The exact frozen OEIS revision records the lattice clarification by Jeff Sponaugle in Alain Denise’s entry. The comparison series is independently pinned where it is used.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the animal consists of the origin. At height one the allowed horizontal positions in the left half plane are zero and one.",
+      "clause": "extension",
+      "conclusion": "The last three displayed counts occupy positions thirteen, fourteen and fifteen.",
+      "definitions": "A finite animal contains the origin and every other site has a predecessor at the preceding height. This gives in-set reachability by induction on height.",
+      "dependencies": "The candidate uses finite sets and natural arithmetic. The series form uses Mathlib’s integral formal power series for coefficient identities.",
+      "hypotheses": "Each upward step permits horizontal increments zero, one, two or three. The counted shapes lie in the specified closed half plane.",
+      "nonvacuity": "The origin and a vertical chain satisfy the predecessor and half-plane rules at every positive animal size.",
+      "quantifiers": "The list identity fixes all sixteen displayed indices. The input n is a natural number and the set size is one greater.",
+      "scope_and_credit": "The exact frozen OEIS revision records the lattice clarification by Jeff Sponaugle in Alain Denise’s entry. The comparison series is independently pinned where it is used.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cedc5f5f2168a4b93461be9c951fd418097316110cd20cafaa85647865a230c5",
+  "repository": "lean4human/L4H-20261216-041102-66EB-InitialCountsOfDirectedAnimalsInAHalfPlane",
+  "reviewer_operation": "site-review-yKT6Uq96dr4EK4yveMHgBVQWI1_u7pXDFCnzaTZNIRc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The table uses input indices zero through fifteen and compares counts of sets with size one larger than the index. The first eight counts agree with direct growth and deduplication. The full displayed list agrees with the submitted Lean enumeration target and the independently calculated formal-series coefficients.",
+  "source_digest": "87713cc61de829829d70243d41c4f92cfb04b81f3db8aa4a8880e15170cf35eb",
+  "target_id": "proposition"
+}
